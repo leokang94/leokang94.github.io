@@ -3,3 +3,7 @@ overrides:
   # is ABI-incompatible with @emnapi/core 1.x and crashes `astro check`
   # (`this.bridge.setLastError is not a function`).
   '@emnapi/runtime': 1.11.3
+  # svgo 4.1 (latest, used by astro) and its css-select 6 pin css-what ^7, and no upstream
+  # release reaches the patched 8.1.0 (Dependabot #175–177). 8.x only drops the CJS build;
+  # parse/isTraversal, all svgo uses, are unchanged and svgo imports it as ESM.
+  css-what: ^8.1.0
